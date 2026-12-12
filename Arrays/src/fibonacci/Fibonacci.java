@@ -2,27 +2,20 @@ package fibonacci;
 
 public class Fibonacci {
 
-	public static int calculaFibonacci(int n) {
-
-		int cont = 0;
-
-		if (cont < n) {
-			int[] Fibo = new int[n];
+	// Retorna o n-esimo termo da sequencia (0, 1, 1, 2, 3, 5, ...) de forma recursiva
+	public static long calculaFibonacci(int n) {
+		if (n < 2) {
+			return n;
 		}
+		return calculaFibonacci(n - 1) + calculaFibonacci(n - 2);
+	}
 
-			if (cont == 0) {
-				cont++;
-				calculaFibonacci(n);
-			} else if (cont == 1) {
-				Fibo[cont] = 1;
-				cont++;
-				calculaFibonacci(n);
-			} else {
-				Fibo[cont] = (calculaFibonacci(Fibo[cont - 1])) + (calculaFibonacci(Fibo[cont - 2]));
-				cont++;
-				calculaFibonacci(n);
-			}
-		
-		return n;
+	// Monta um array com os n primeiros termos da sequencia
+	public static long[] geraSequencia(int n) {
+		long[] fibo = new long[Math.max(n, 0)];
+		for (int i = 0; i < fibo.length; i++) {
+			fibo[i] = calculaFibonacci(i);
+		}
+		return fibo;
 	}
 }
